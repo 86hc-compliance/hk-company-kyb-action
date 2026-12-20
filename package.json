@@ -1,0 +1,20 @@
+{
+  "name": "hk-company-kyb-action",
+  "version": "1.0.0",
+  "description": "GitHub Action to verify Hong Kong companies, 8-digit BRN/UBI (IRS W-8BEN-E Foreign TIN), live status, and Form NAR1 compliance via 86hc.com MCP.",
+  "license": "MIT",
+  "author": "HC BUSINESS LIMITED (86hc.com) <support@86hc.com>",
+  "homepage": "https://www.86hc.com/en/due-diligence",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/86hc-compliance/hk-company-kyb-action.git"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "node -e \"const fs=require('fs'); fs.mkdirSync('dist',{recursive:true}); fs.copyFileSync('src/index.js','dist/index.js');\"",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

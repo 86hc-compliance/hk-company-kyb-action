@@ -1,0 +1,61 @@
+name: '86HC Hong Kong Company KYB Check'
+author: 'HC BUSINESS LIMITED (86hc.com)'
+description: 'Verify Hong Kong companies, 8-digit BRN/UBI (IRS W-8BEN-E TIN), live status, and NAR1 compliance via 86hc.com MCP.'
+
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  query:
+    description: 'Single Hong Kong company identifier (8-digit BRN/UBI, legacy 7-digit CR No., or company name).'
+    required: false
+  queries:
+    description: 'Multiple company identifiers separated by newlines or commas (processed in batches of up to 10).'
+    required: false
+  file:
+    description: 'Optional path to a UTF-8 text or CSV file containing company identifiers (one per line; first column if CSV).'
+    required: false
+  mode:
+    description: 'Verification mode: detail | search | annual-return | name-check'
+    required: false
+    default: 'detail'
+  api-key:
+    description: 'Optional 86hc.com API key (hkq_live_...). Zero-key free tier works out-of-the-box.'
+    required: false
+  lang:
+    description: 'Response language: en | tc | sc'
+    required: false
+    default: 'en'
+  fail-on-dissolved:
+    description: 'Fail the workflow step (exit 1) if any matched company is dissolved or deregistered.'
+    required: false
+    default: 'false'
+  fail-on-not-found:
+    description: 'Fail the workflow step (exit 1) if any requested identifier returns no match.'
+    required: false
+    default: 'false'
+  write-summary:
+    description: 'Write a Markdown verification table and attribution footer to GITHUB_STEP_SUMMARY.'
+    required: false
+    default: 'true'
+  endpoint:
+    description: 'Streamable HTTP MCP JSON-RPC 2.0 endpoint.'
+    required: false
+    default: 'https://www.86hc.com/wp-json/hkquery/v1/mcp/rpc'
+
+outputs:
+  results-json:
+    description: 'Structured JSON array of verification results.'
+  matched-count:
+    description: 'Total number of matched entities.'
+  live-count:
+    description: 'Number of matched entities currently Live.'
+  dissolved-count:
+    description: 'Number of matched entities marked Dissolved / Deregistered.'
+  not-found-count:
+    description: 'Number of queried identifiers with no matching Hong Kong entity.'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
